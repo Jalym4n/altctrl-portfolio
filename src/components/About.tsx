@@ -1,18 +1,19 @@
+import SplitWords from "@/components/SplitWords";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const About = () => {
   const { ref, isVisible } = useScrollReveal();
 
   return (
-    <section id="about" className="px-6 md:px-20 py-20 md:py-24 bg-surface relative bg-noise bg-circuit">
+    <section id="about" className="unfold px-6 md:px-20 py-20 md:py-24 bg-surface relative bg-noise bg-circuit" data-scroll="0.85">
       <div className="absolute inset-0 glow-red pointer-events-none" />
       <div ref={ref} className={isVisible ? "scroll-visible" : "scroll-hidden"}>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center" data-reveal="stagger">
           <div>
-            <div className="text-[13px] tracking-[4px] text-faint uppercase mb-3">// the lab</div>
-            <div className="font-display text-[clamp(44px,5vw,64px)] text-foreground tracking-[2px] mb-8">
+            <div className="text-[13px] tracking-[4px] text-faint uppercase mb-3" data-scramble>// the lab</div>
+            <SplitWords className="font-display text-[clamp(44px,5vw,64px)] text-foreground tracking-[2px] mb-8">
               A focused lab.<br /><span className="text-primary">Not a consultancy.</span>
-            </div>
+            </SplitWords>
             <p className="text-sm text-dim leading-relaxed tracking-[0.5px] mb-5">
               ALTCTRL Solutions is an independent technical lab focused exclusively on <strong className="text-foreground font-normal">clinical AI infrastructure</strong>. We design, deploy, and maintain the systems that allow healthcare teams to use modern language models safely and accountably.
             </p>

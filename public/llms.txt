@@ -20,6 +20,7 @@ Contact: jaleed01@altctrl.run · +1-647-643-7979
 - [ehr-access-watch](/ai-labs/ehr-access-watch): In development. Detects inappropriate access to electronic health records with explainable rules and anomaly detection.
 - [fhir-sentry](/ai-labs/fhir-sentry): In development. Read-only security configuration auditor for FHIR health-data APIs.
 - [clinic-shield](/ai-labs/clinic-shield): Planned. Free, private security self-assessment for small clinics based on the CIS Controls.
+- [The Black Box](/black-box): Private, on-premise AI appliance plus managed service for clinics and labs. Open-source models run entirely on-site with a full audit log; drafts are reviewed by staff. Designed to support PHIPA obligations; not a medical device. Founding clinics now booking.
 - [Founder](/founder): Jaleed Ahmad, founder of ALTCTRL Solutions: background, projects, and research interests.
 - [Contact](/contact): Direct phone, email, service area and response-time tiers.
 - [Get Help](/get-help): Request form for diagnosis, repair, BitLocker recovery or remote rescue.

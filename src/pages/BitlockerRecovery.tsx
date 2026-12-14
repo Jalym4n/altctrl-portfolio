@@ -2,6 +2,9 @@ import { useEffect } from "react";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
+import VelocityMarquee from "@/components/VelocityMarquee";
+import SplitWords from "@/components/SplitWords";
 import StickyCallButton from "@/components/StickyCallButton";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { applySEO, faqJsonLd } from "@/lib/seo";
@@ -64,7 +67,6 @@ const faqs = [
 ];
 
 const BitlockerRecovery = () => {
-  const hero = useScrollReveal();
   const why = useScrollReveal();
   const proc = useScrollReveal();
   const faq = useScrollReveal();
@@ -84,68 +86,36 @@ const BitlockerRecovery = () => {
     <div className="bg-background min-h-screen text-foreground">
       <Navbar />
 
-      {/* Hero */}
-      <section className="relative bg-surface bg-noise px-6 md:px-20 pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
-        <div className="absolute inset-0 z-0 bg-circuit opacity-50" />
-        <div
-          className="absolute inset-0 z-0 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse at 25% 20%, hsla(180,70%,50%,0.10) 0%, transparent 55%)" }}
-        />
-        <div
-          className="absolute inset-0 z-[1] pointer-events-none"
-          style={{ background: "radial-gradient(ellipse at center, transparent 35%, hsl(220 22% 7%) 100%)" }}
-        />
-
-        <div ref={hero.ref} className={`relative z-[2] max-w-5xl mx-auto ${hero.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          
-          <div className="inline-flex items-center gap-2 text-[11px] tracking-[3px] text-primary uppercase mb-6 border border-primary/40 bg-primary/5 px-3 py-1.5 rounded">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse-dot" />
-            Available today · Mississauga &amp; GTA · In-person
-          </div>
-          <h1 className="font-display text-[clamp(40px,6.4vw,80px)] leading-[1.04] tracking-[-0.02em] mb-6">
-            Mississauga's Same-Day <span className="text-primary">BitLocker Recovery.</span>
-          </h1>
-          <p className="text-base md:text-lg text-dim leading-relaxed max-w-2xl mb-10">
-            ALTCTRL is a specialised IT practice providing BitLocker recovery for eligible Windows devices.
-            Free diagnosis, no-fix-no-fee, and a written 15% price-beat against any comparable quote.
-          </p>
-
-          <div className="flex flex-wrap gap-3 mb-12">
-            <a
-              href="#bl-contact"
-              className="font-mono text-[13px] tracking-[3px] uppercase bg-primary text-primary-foreground px-7 py-4 rounded-md hover:bg-primary/85 transition-colors"
-            >
-              Request free diagnosis →
-            </a>
-            <a
-              href="mailto:jaleed01@altctrl.run?subject=BitLocker%20Recovery"
-              className="font-mono text-[13px] tracking-[3px] uppercase border border-border text-foreground px-7 py-4 rounded-md hover:border-primary transition-colors"
-            >
-              Email the workshop
-            </a>
-          </div>
-
-          {/* Trust bar */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl">
+      <PageHero
+        badge="Available today · Mississauga & GTA · In-person"
+        form="lock"
+        title={<>Mississauga's Same-Day <span className="text-primary">BitLocker Recovery.</span></>}
+        lead="ALTCTRL is a specialised IT practice providing BitLocker recovery for eligible Windows devices. Free diagnosis, no-fix-no-fee, and a written 15% price-beat against any comparable quote."
+        actions={<>
+          <a href="#bl-contact" className="kinetic-button is-primary" data-magnetic="0.2">Request free diagnosis →</a>
+          <a href="mailto:jaleed01@altctrl.run?subject=BitLocker%20Recovery" className="kinetic-button">Email the workshop</a>
+        </>}
+      >
+          <div className="hero-trust" data-reveal="stagger">
             {trustItems.map((t) => (
-              <div key={t.k} className="bg-surface2 border border-border rounded-md p-4">
-                <div className="tracking-[3px] text-faint uppercase mb-1 text-xs font-thin">{t.k}</div>
-                <div className="font-display text-base text-foreground">{t.v}</div>
+              <div key={t.k} className="hero-trust-item" data-tilt>
+                <span>{t.k}</span>
+                <strong>{t.v}</strong>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+      </PageHero>
+      <VelocityMarquee words={["UNLOCK.", "RECOVER.", "VERIFY."]} />
 
       {/* Why ALTCTRL */}
       <section className="px-6 md:px-20 py-20 md:py-24 bg-background">
         <div ref={why.ref} className={`max-w-6xl mx-auto ${why.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3">// why altctrl</div>
-          <h2 className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-12 max-w-3xl">
+          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3" data-scramble>// why altctrl</div>
+          <SplitWords className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-12 max-w-3xl">
             BitLocker recovery done <span className="text-primary">properly</span> — not bypassed.
-          </h2>
+          </SplitWords>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5" data-reveal="stagger">
             {[
               {
                 t: "Eligible devices only",
@@ -172,7 +142,7 @@ const BitlockerRecovery = () => {
                 d: "Operated under ALTCTRL Solutions with professional liability cover and a documented audit trail for every device handled.",
               },
             ].map((c) => (
-              <div key={c.t} className="bg-surface2 border border-border rounded-md p-6 hover:border-primary/60 transition-colors">
+              <div key={c.t} className="bg-surface2 border border-border rounded-md p-6 hover:border-primary/60 transition-colors" data-tilt>
                 <div className="font-display text-xl text-foreground mb-3">{c.t}</div>
                 <p className="text-sm text-dim leading-relaxed">{c.d}</p>
               </div>
@@ -182,16 +152,16 @@ const BitlockerRecovery = () => {
       </section>
 
       {/* Process */}
-      <section className="px-6 md:px-20 py-20 md:py-24 bg-surface bg-noise">
+      <section className="unfold px-6 md:px-20 py-20 md:py-24 bg-surface bg-noise" data-scroll="0.85">
         <div ref={proc.ref} className={`max-w-6xl mx-auto ${proc.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3">// process</div>
-          <h2 className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-12 max-w-3xl">
+          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3" data-scramble>// process</div>
+          <SplitWords className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-12 max-w-3xl">
             Four steps from <span className="text-primary">locked</span> to <span className="text-primary">restored</span>.
-          </h2>
+          </SplitWords>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5" data-reveal="stagger">
             {steps.map((s) => (
-              <div key={s.n} className="bg-surface2 border border-border rounded-md p-7">
+              <div key={s.n} className="bg-surface2 border border-border rounded-md p-7" data-tilt>
                 <div className="text-[11px] tracking-[3px] text-primary uppercase mb-3">Step {s.n}</div>
                 <div className="font-display text-2xl text-foreground mb-3">{s.t}</div>
                 <p className="text-sm text-dim leading-relaxed">{s.d}</p>
@@ -204,12 +174,12 @@ const BitlockerRecovery = () => {
       {/* FAQ */}
       <section className="px-6 md:px-20 py-20 md:py-24 bg-background">
         <div ref={faq.ref} className={`max-w-4xl mx-auto ${faq.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3">// frequently asked</div>
-          <h2 className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-10">
+          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3" data-scramble>// frequently asked</div>
+          <SplitWords className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-10">
             BitLocker, <span className="text-primary">answered.</span>
-          </h2>
+          </SplitWords>
 
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3" data-reveal="stagger">
             {faqs.map((f) => (
               <details key={f.q} className="group bg-surface2 border border-border rounded-md p-5 open:border-primary/60 transition-colors">
                 <summary className="cursor-pointer text-foreground text-sm md:text-base font-medium list-none flex items-center justify-between gap-4">
@@ -224,13 +194,13 @@ const BitlockerRecovery = () => {
       </section>
 
       {/* CTA / Contact */}
-      <section id="bl-contact" className="px-6 md:px-20 py-20 md:py-24 bg-surface bg-noise bg-circuit relative">
+      <section id="bl-contact" className="unfold px-6 md:px-20 py-20 md:py-24 bg-surface bg-noise bg-circuit relative" data-scroll="0.85">
         <div className="absolute inset-0 glow-bottom pointer-events-none" />
         <div ref={cta.ref} className={`relative max-w-4xl mx-auto ${cta.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3 text-center">// request diagnosis</div>
-          <h2 className="font-display text-[clamp(32px,4.4vw,52px)] tracking-[-0.02em] mb-4 text-center">
+          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3 text-center" data-scramble>// request diagnosis</div>
+          <SplitWords className="font-display text-[clamp(32px,4.4vw,52px)] tracking-[-0.02em] mb-4 text-center">
             Get your device <span className="text-primary">unlocked.</span>
-          </h2>
+          </SplitWords>
           <p className="text-sm md:text-base text-dim leading-relaxed text-center max-w-2xl mx-auto mb-10">
             Send a few details about your device and the screen you're seeing. We respond within one business day — sooner for rush requests.
           </p>

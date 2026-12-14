@@ -2,7 +2,8 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
+import PageHero from "@/components/PageHero";
+import SplitWords from "@/components/SplitWords";
 import { applySEO } from "@/lib/seo";
 
 const sections = [
@@ -73,8 +74,6 @@ const sections = [
 ];
 
 const Privacy = () => {
-  const hero = useScrollReveal();
-  const body = useScrollReveal();
 
   useEffect(() => {
     applySEO({
@@ -91,43 +90,36 @@ const Privacy = () => {
     <div className="bg-background min-h-screen text-foreground">
       <Navbar />
 
-      {/* Hero */}
-      <section className="relative bg-surface bg-noise px-6 md:px-20 pt-32 pb-16 lg:pt-40 lg:pb-20 overflow-hidden">
-        <div className="absolute inset-0 z-0 bg-circuit opacity-50" />
-        <div
-          className="absolute inset-0 z-[1] pointer-events-none"
-          style={{ background: "radial-gradient(ellipse at center, transparent 35%, hsl(220 22% 7%) 100%)" }}
-        />
-
-        <div ref={hero.ref} className={`relative z-[2] max-w-4xl mx-auto ${hero.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          <div className="inline-flex items-center gap-2 text-[11px] tracking-[3px] text-primary uppercase mb-6 border border-primary/40 bg-primary/5 px-3 py-1.5 rounded">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse-dot" />
-            IT Services · Policy
-          </div>
-          <h1 className="font-display text-[clamp(36px,5.4vw,68px)] leading-[1.05] tracking-[-0.02em] mb-5">
-            Privacy <span className="text-primary">Policy.</span>
-          </h1>
-          <p className="text-base md:text-lg text-dim leading-relaxed max-w-2xl">
-            How ALTCTRL Solutions collects, uses, stores and protects personal information in the course of delivering IT repair, BitLocker recovery and remote rescue services.
-          </p>
-          <div className="mt-6 text-[12px] tracking-[3px] text-faint uppercase">Effective: {updated}</div>
-        </div>
-      </section>
+      <PageHero
+        badge="IT Services · Policy"
+        form="shield"
+        color="light"
+        title={<>Privacy <span className="text-primary">Policy.</span></>}
+        lead="How ALTCTRL Solutions collects, uses, stores and protects personal information in the course of delivering IT repair, BitLocker recovery and remote rescue services."
+        footnote={`Effective: ${updated}`}
+      />
 
       {/* Body */}
-      <section className="px-6 md:px-20 py-16 md:py-20 bg-background">
-        <div ref={body.ref} className={`max-w-3xl mx-auto ${body.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          <div className="bg-surface2 border border-border rounded-md p-6 mb-10">
+      <section className="policy-body" data-scroll="0.9">
+        <div className="policy-layout">
+          <aside className="policy-rail" aria-hidden="true">
+            <span className="policy-rail-label">Reading</span>
+            <span className="policy-rail-line"><span /></span>
+            <span className="policy-rail-label">{String(sections.length).padStart(2, "0")} sections</span>
+          </aside>
+        <div className="policy-content">
+          <div className="bg-surface2 border border-border rounded-md p-6 mb-10" data-tilt>
             <div className="text-[11px] tracking-[3px] text-faint uppercase mb-2">// scope</div>
             <p className="text-sm text-dim leading-relaxed">
               This policy applies only to the <strong className="text-foreground font-medium">IT Services</strong> division of ALTCTRL Solutions. ALTCTRL / AI Labs operates under a separate policy provided directly to design partners.
             </p>
           </div>
 
-          <div className="flex flex-col gap-8">
-            {sections.map((s) => (
-              <div key={s.h}>
-                <h2 className="font-display text-xl md:text-2xl text-foreground mb-3 tracking-[-0.01em]">{s.h}</h2>
+          <div className="policy-sections">
+            {sections.map((s, i) => (
+              <div key={s.h} className="policy-section" data-reveal>
+                <span className="policy-index" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <SplitWords className="font-display text-xl md:text-2xl text-foreground mb-3 tracking-[-0.01em]">{s.h}</SplitWords>
                 <p className="text-sm md:text-[15px] text-dim leading-relaxed">{s.b}</p>
               </div>
             ))}
@@ -136,17 +128,18 @@ const Privacy = () => {
           <div className="mt-14 pt-8 border-t border-border flex flex-wrap gap-3">
             <Link
               to="/get-help"
-              className="font-mono text-[12px] tracking-[3px] uppercase bg-primary text-primary-foreground px-6 py-3 rounded-md hover:bg-primary/85 transition-colors"
+              className="kinetic-button is-primary" data-magnetic="0.2"
             >
               Contact us →
             </Link>
             <Link
               to="/it-services"
-              className="font-mono text-[12px] tracking-[3px] uppercase border border-border text-foreground px-6 py-3 rounded-md hover:border-primary transition-colors"
+              className="kinetic-button"
             >
               Back to IT Services
             </Link>
           </div>
+        </div>
         </div>
       </section>
 

@@ -1,13 +1,14 @@
 import { useEffect, useState, FormEvent } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
+import SplitWords from "@/components/SplitWords";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { applySEO } from "@/lib/seo";
 
 const GetHelpPage = () => {
-  const top = useScrollReveal();
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -55,18 +56,14 @@ const GetHelpPage = () => {
     <div className="bg-background min-h-screen text-foreground">
       <Navbar />
 
-      {/* Form-first hero */}
-      <section className="relative bg-surface bg-noise bg-circuit px-6 md:px-20 pt-28 pb-16 lg:pt-32 lg:pb-20 overflow-hidden">
-        <div className="absolute inset-0 glow-bottom pointer-events-none" />
-        <div ref={top.ref} className={`relative z-[2] max-w-5xl mx-auto ${top.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3 text-center">// contact</div>
-          <h1 className="font-display text-[clamp(36px,5.4vw,64px)] tracking-[-0.02em] mb-4 text-center leading-[1.05]">
-            Get your device <span className="text-primary">sorted.</span>
-          </h1>
-          <p className="text-base md:text-lg text-dim leading-relaxed text-center max-w-2xl mx-auto mb-10">
-            Send a few details about your device and the issue. We respond within one business day — sooner for rush requests.
-          </p>
-
+      <PageHero
+        centered
+        badge="Request help · Replies within one business day"
+        form="ring"
+        color="coral"
+        title={<>Get your device <span className="text-primary">sorted.</span></>}
+        lead="Send a few details about your device and the issue. We respond within one business day — sooner for rush requests."
+      >
           <form
             onSubmit={handleSubmit}
             className="grid grid-cols-1 md:grid-cols-2 gap-5 bg-surface2 border-2 border-primary/40 shadow-[0_0_60px_-15px_hsl(var(--primary)/0.35)] rounded-lg p-7 md:p-10"
@@ -103,8 +100,7 @@ const GetHelpPage = () => {
               {submitting ? "Sending…" : sent ? "Sent ✓ — send another?" : "Send request →"}
             </button>
           </form>
-        </div>
-      </section>
+      </PageHero>
 
       {/* Direct contact */}
       <section className="px-6 md:px-20 py-16 md:py-20 bg-background">
@@ -114,7 +110,7 @@ const GetHelpPage = () => {
             <span className="text-[11px] tracking-[3px] text-faint uppercase">Or reach out directly</span>
             <div className="flex-1 h-px bg-border" />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto" data-reveal="stagger">
             <a
               href="tel:+16476437979"
               className="group flex items-center gap-4 bg-surface2 border border-border hover:border-primary rounded-md p-6 transition-colors"

@@ -2,6 +2,9 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
+import VelocityMarquee from "@/components/VelocityMarquee";
+import SplitWords from "@/components/SplitWords";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { applySEO, faqJsonLd, localBusinessJsonLd } from "@/lib/seo";
 
@@ -67,7 +70,6 @@ const faqs = [
 ];
 
 const DataRecovery = () => {
-  const hero = useScrollReveal();
   const list = useScrollReveal();
   const proc = useScrollReveal();
   const faq = useScrollReveal();
@@ -87,52 +89,28 @@ const DataRecovery = () => {
     <div className="bg-background min-h-screen text-foreground">
       <Navbar />
 
-      {/* Hero */}
-      <section className="relative bg-surface bg-noise px-6 md:px-20 pt-32 pb-16 lg:pt-40 lg:pb-20 overflow-hidden">
-        <div className="absolute inset-0 z-0 bg-circuit opacity-50" />
-        <div
-          className="absolute inset-0 z-[1] pointer-events-none"
-          style={{ background: "radial-gradient(ellipse at center, transparent 35%, hsl(220 22% 7%) 100%)" }}
-        />
-
-        <div ref={hero.ref} className={`relative z-[2] max-w-4xl mx-auto ${hero.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          <div className="inline-flex items-center gap-2 text-[11px] tracking-[3px] text-primary uppercase mb-6 border border-primary/40 bg-primary/5 px-3 py-1.5 rounded">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse-dot" />
-            IT Services · Data Recovery
-          </div>
-          <h1 className="font-display text-[clamp(36px,5.4vw,68px)] leading-[1.05] tracking-[-0.02em] mb-5">
-            Recover what you <span className="text-primary">thought was gone.</span>
-          </h1>
-          <p className="text-base md:text-lg text-dim leading-relaxed max-w-2xl mb-8">
-            Deleted files, corrupted volumes, failed SSDs, formatted disks. Free diagnosis, fixed written quotes before any work proceeds, and a strict read-only imaging workflow that protects your original media.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              to="/get-help"
-              className="font-mono text-[13px] tracking-[3px] uppercase bg-primary text-primary-foreground px-7 py-4 rounded-md hover:bg-primary/85 transition-colors"
-            >
-              Request free assessment →
-            </Link>
-            <Link
-              to="/it-services"
-              className="font-mono text-[13px] tracking-[3px] uppercase border border-border text-foreground px-7 py-4 rounded-md hover:border-primary transition-colors"
-            >
-              All IT services
-            </Link>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        badge="IT Services · Data Recovery"
+        form="disk"
+        title={<>Recover what you <span className="text-primary">thought was gone.</span></>}
+        lead="Deleted files, corrupted volumes, failed SSDs, formatted disks. Free diagnosis, fixed written quotes before any work proceeds, and a strict read-only imaging workflow that protects your original media."
+        actions={<>
+          <Link to="/get-help" className="kinetic-button is-primary" data-magnetic="0.2">Request free assessment →</Link>
+          <Link to="/it-services" className="kinetic-button">All IT services</Link>
+        </>}
+      />
+      <VelocityMarquee words={["IMAGE.", "RECOVER.", "RESTORE."]} />
 
       {/* Scenarios */}
       <section className="px-6 md:px-20 py-20 md:py-24 bg-background">
         <div ref={list.ref} className={`max-w-6xl mx-auto ${list.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3">// what we recover</div>
-          <h2 className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-12 max-w-3xl">
+          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3" data-scramble>// what we recover</div>
+          <SplitWords className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-12 max-w-3xl">
             Common <span className="text-primary">failure modes.</span>
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          </SplitWords>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5" data-reveal="stagger">
             {scenarios.map((s) => (
-              <div key={s.h} className="bg-surface2 border border-border rounded-md p-6 hover:border-primary/60 transition-colors">
+              <div key={s.h} className="bg-surface2 border border-border rounded-md p-6 hover:border-primary/60 transition-colors" data-tilt>
                 <div className="font-display text-xl text-foreground mb-3">{s.h}</div>
                 <p className="text-sm text-dim leading-relaxed">{s.b}</p>
               </div>
@@ -142,15 +120,15 @@ const DataRecovery = () => {
       </section>
 
       {/* Process */}
-      <section className="px-6 md:px-20 py-20 md:py-24 bg-surface bg-noise">
+      <section className="unfold px-6 md:px-20 py-20 md:py-24 bg-surface bg-noise" data-scroll="0.85">
         <div ref={proc.ref} className={`max-w-6xl mx-auto ${proc.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3">// process</div>
-          <h2 className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-12 max-w-3xl">
+          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3" data-scramble>// process</div>
+          <SplitWords className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-12 max-w-3xl">
             Read-only first. <span className="text-primary">Always.</span>
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          </SplitWords>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5" data-reveal="stagger">
             {process.map((s) => (
-              <div key={s.n} className="bg-surface2 border border-border rounded-md p-7">
+              <div key={s.n} className="bg-surface2 border border-border rounded-md p-7" data-tilt>
                 <div className="text-[11px] tracking-[3px] text-primary uppercase mb-3">Step {s.n}</div>
                 <div className="font-display text-2xl text-foreground mb-3">{s.t}</div>
                 <p className="text-sm text-dim leading-relaxed">{s.d}</p>
@@ -163,11 +141,11 @@ const DataRecovery = () => {
       {/* FAQ */}
       <section className="px-6 md:px-20 py-20 md:py-24 bg-background">
         <div ref={faq.ref} className={`max-w-4xl mx-auto ${faq.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3">// frequently asked</div>
-          <h2 className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-10">
+          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3" data-scramble>// frequently asked</div>
+          <SplitWords className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-10">
             Data recovery, <span className="text-primary">answered.</span>
-          </h2>
-          <div className="flex flex-col gap-3">
+          </SplitWords>
+          <div className="flex flex-col gap-3" data-reveal="stagger">
             {faqs.map((f) => (
               <details key={f.q} className="group bg-surface2 border border-border rounded-md p-5 open:border-primary/60 transition-colors">
                 <summary className="cursor-pointer text-foreground text-sm md:text-base font-medium list-none flex items-center justify-between gap-4">
@@ -182,20 +160,20 @@ const DataRecovery = () => {
       </section>
 
       {/* CTA */}
-      <section className="px-6 md:px-20 py-20 md:py-24 bg-surface bg-noise bg-circuit relative">
+      <section className="unfold px-6 md:px-20 py-20 md:py-24 bg-surface bg-noise bg-circuit relative" data-scroll="0.85">
         <div className="absolute inset-0 glow-bottom pointer-events-none" />
         <div ref={cta.ref} className={`relative max-w-3xl mx-auto text-center ${cta.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3">// next step</div>
-          <h2 className="font-display text-[clamp(32px,4.4vw,52px)] tracking-[-0.02em] mb-4 leading-[1.05]">
+          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3" data-scramble>// next step</div>
+          <SplitWords className="font-display text-[clamp(32px,4.4vw,52px)] tracking-[-0.02em] mb-4 leading-[1.05]">
             Lost something <span className="text-primary">important?</span>
-          </h2>
+          </SplitWords>
           <p className="text-base text-dim leading-relaxed max-w-xl mx-auto mb-8">
             The sooner we assess the drive, the better the recovery odds. Request a free assessment and we will respond within one business day.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               to="/get-help"
-              className="font-mono text-[13px] tracking-[3px] uppercase bg-primary text-primary-foreground px-7 py-4 rounded-md hover:bg-primary/85 transition-colors"
+              className="font-mono text-[13px] tracking-[3px] uppercase bg-primary text-primary-foreground px-7 py-4 rounded-md hover:bg-primary/85 transition-colors" data-magnetic="0.2"
             >
               Request assessment →
             </Link>

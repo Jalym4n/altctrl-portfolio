@@ -1,8 +1,13 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ProductMark from "@/components/ProductMark";
 import ProductExperience from "@/components/ProductExperience";
+import ParticleArtwork from "@/components/ParticleArtwork";
+import SplitWords from "@/components/SplitWords";
+import { svgToDataUrl } from "@/lib/particleShapes";
+import { trackHeroPointer } from "@/lib/pointer";
+import { assembleThenDissolve } from "@/lib/sceneMotion";
 import { Link, useParams } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -12,12 +17,13 @@ import { applySEO } from "@/lib/seo";
 import NotFound from "./NotFound";
 
 const SectionLabel = ({ children }: { children: React.ReactNode }) => (
-  <div className="text-[13px] tracking-[4px] text-faint uppercase mb-3">{children}</div>
+  <div className="text-[13px] tracking-[4px] text-faint uppercase mb-3" data-scramble>{children}</div>
 );
 
 const LabsProduct = () => {
   const { slug } = useParams();
   const product = getLabsProduct(slug);
+  const markSource = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!product) return;
@@ -37,7 +43,6 @@ const LabsProduct = () => {
         publisher: { "@type": "Organization", name: "ALTCTRL Solutions", url: "https://altctrl.run" },
       },
     });
-    window.scrollTo(0, 0);
   }, [product]);
 
   if (!product) return <NotFound />;
@@ -48,18 +53,34 @@ const LabsProduct = () => {
     <div className={`lab-product-page lab-theme-${product.slug} bg-background min-h-screen text-foreground`}>
       <Navbar />
       <main className="pt-14">
-        <section className={`lab-product-hero lab-theme-${product.slug}`}>
+        <section className={`lab-product-hero lab-theme-${product.slug}`} data-scroll data-hero onPointerMove={trackHeroPointer}>
+          <div className="hero-glow" aria-hidden="true" />
           <div className="lab-page-inner relative">
             <nav aria-label="Breadcrumb" className="lab-breadcrumb"><Link to="/ai-labs">AI Labs</Link><span>/</span><span>{product.name}</span></nav>
             <div className="lab-product-identity"><ProductMark slug={product.slug} /><span>ALTCTRL / {product.name}</span><StatusPill product={product} /></div>
-            <div className="lab-hero-art" aria-hidden="true"><div className="lab-art-grid" /><div className="lab-art-ring" /><div className="lab-art-ring second" /><ProductMark slug={product.slug} /><div className="lab-art-sweep" /></div>
+            <div className="lab-hero-art" aria-hidden="true">
+              <div className="lab-art-grid" /><div className="lab-art-ring" /><div className="lab-art-ring second" />
+              <div ref={markSource} className="lab-mark-source"><ProductMark slug={product.slug} /></div>
+              <ParticleArtwork
+                key={product.slug}
+                forms={["cloud", { image: () => svgToDataUrl(markSource.current!.querySelector("svg")!), mode: "mark" }]}
+                colors={["metal", "lime"]}
+                target={assembleThenDissolve}
+                resting={1}
+                spin={0}
+                count={3600}
+                size={20}
+                cameraZ={6.2}
+                fallback={<ProductMark slug={product.slug} className="lab-mark-fallback" />}
+              />
+            </div>
             <div className="lab-hero-copy">
               <div className="section-index"><span>Clinical systems / {String(labsProducts.indexOf(product) + 1).padStart(2, "0")}</span></div>
-              <h1>{product.name}</h1>
+              <SplitWords as="h1">{product.name}</SplitWords>
               <p className="lab-hero-tagline">{product.tagline}</p>
               <p className="lab-hero-summary">{product.summary}</p>
               <div className="flex flex-wrap gap-3 mt-8">
-                <Button asChild size="lg"><Link to={product.cta.href}>{product.cta.label}<ArrowUpRight /></Link></Button>
+                <Button asChild size="lg" data-magnetic="0.2"><Link to={product.cta.href}>{product.cta.label}<ArrowUpRight /></Link></Button>
                 {product.github && <Button asChild variant="outline" size="lg"><a href={product.github} target="_blank" rel="noreferrer">View on GitHub<ArrowUpRight /></a></Button>}
               </div>
             </div>
@@ -72,8 +93,8 @@ const LabsProduct = () => {
         <section className="px-6 md:px-20 py-16 border-t border-border">
           <div className="max-w-5xl mx-auto">
             <SectionLabel>// the problem</SectionLabel>
-            <h2 className="font-display text-[clamp(32px,4vw,46px)] text-foreground mb-8">Why this matters</h2>
-            <ul className="space-y-4">
+            <SplitWords className="font-display text-[clamp(32px,4vw,46px)] text-foreground mb-8">Why this matters</SplitWords>
+            <ul className="space-y-4" data-reveal="stagger">
               {product.problem.map((p) => (
                 <li key={p} className="flex gap-4 text-base text-dim leading-relaxed">
                   <span className="text-primary mt-1" aria-hidden="true">▸</span>
@@ -85,11 +106,11 @@ const LabsProduct = () => {
         </section>
 
         {/* Features */}
-        <section className="px-6 md:px-20 py-16 border-t border-border bg-noise bg-circuit relative">
+        <section className="unfold px-6 md:px-20 py-16 border-t border-border bg-surface bg-noise bg-circuit relative" data-scroll="0.85">
           <div className="relative max-w-6xl mx-auto">
             <SectionLabel>// what it does</SectionLabel>
-            <h2 className="font-display text-[clamp(32px,4vw,46px)] text-foreground mb-10">Features</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border">
+            <SplitWords className="font-display text-[clamp(32px,4vw,46px)] text-foreground mb-10">Features</SplitWords>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border" data-reveal="stagger">
               {product.features.map((f) => (
                 <div key={f.title} className="bg-surface p-7">
                   <div className="font-display text-[24px] tracking-[1px] text-foreground mb-3">{f.title}</div>
@@ -105,8 +126,8 @@ const LabsProduct = () => {
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
               <SectionLabel>// how it works</SectionLabel>
-              <h2 className="font-display text-[clamp(32px,4vw,46px)] text-foreground mb-8">Step by step</h2>
-              <ol className="space-y-5">
+              <SplitWords className="font-display text-[clamp(32px,4vw,46px)] text-foreground mb-8">Step by step</SplitWords>
+              <ol className="space-y-5" data-reveal="stagger">
                 {product.howItWorks.map((step, i) => (
                   <li key={step} className="flex gap-5 items-start">
                     <span className="font-display text-3xl text-accent leading-none w-8 flex-shrink-0">{i + 1}</span>
@@ -118,7 +139,7 @@ const LabsProduct = () => {
             {product.codeSample ? (
               <div>
                 <SectionLabel>// example output</SectionLabel>
-                <pre className="bg-surface border border-border rounded-md p-5 text-[13px] leading-relaxed text-foreground overflow-x-auto mt-4">
+                <pre data-tilt="0.4" className="bg-surface border border-border rounded-md p-5 text-[13px] leading-relaxed text-foreground overflow-x-auto mt-4">
                   <code>{product.codeSample}</code>
                 </pre>
                 <p className="text-xs text-faint mt-3">Synthetic example. No real patient data is used anywhere in this project.</p>
@@ -142,8 +163,8 @@ const LabsProduct = () => {
           <div className="relative max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
               <SectionLabel>// security design</SectionLabel>
-              <h2 className="font-display text-[clamp(28px,3.5vw,40px)] text-foreground mb-6">How it protects data</h2>
-              <ul className="space-y-3">
+              <SplitWords className="font-display text-[clamp(28px,3.5vw,40px)] text-foreground mb-6">How it protects data</SplitWords>
+              <ul className="space-y-3" data-reveal="stagger">
                 {product.security.map((s) => (
                   <li key={s} className="flex gap-3 text-sm text-dim leading-relaxed">
                     <span className="text-accent" aria-hidden="true">✓</span>
@@ -154,8 +175,8 @@ const LabsProduct = () => {
             </div>
             <div>
               <SectionLabel>// limitations</SectionLabel>
-              <h2 className="font-display text-[clamp(28px,3.5vw,40px)] text-foreground mb-6">What it doesn&apos;t do</h2>
-              <ul className="space-y-3">
+              <SplitWords className="font-display text-[clamp(28px,3.5vw,40px)] text-foreground mb-6">What it doesn&apos;t do</SplitWords>
+              <ul className="space-y-3" data-reveal="stagger">
                 {product.limitations.map((l) => (
                   <li key={l} className="flex gap-3 text-sm text-dim leading-relaxed">
                     <span className="text-accent" aria-hidden="true">!</span>
@@ -171,7 +192,7 @@ const LabsProduct = () => {
         <section className="px-6 md:px-20 py-16 border-t border-border">
           <div className="max-w-6xl mx-auto">
             <SectionLabel>// more from AI Labs</SectionLabel>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border border border-border mt-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border border border-border mt-6" data-reveal="stagger">
               {others.map((p) => (
                 <Link key={p.slug} to={`/ai-labs/${p.slug}`} className="bg-surface p-6 hover:bg-surface2 transition-colors group">
                   <div className="flex items-center gap-3 mb-3">

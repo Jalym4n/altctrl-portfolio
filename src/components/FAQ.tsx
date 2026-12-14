@@ -1,3 +1,4 @@
+import SplitWords from "@/components/SplitWords";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { useState } from "react";
 
@@ -36,12 +37,12 @@ const FAQ = () => {
     <section id="faq" className="px-6 md:px-20 py-20 md:py-24 bg-background relative bg-noise">
       <div className="absolute inset-0 glow-center pointer-events-none" />
       <div ref={ref} className={isVisible ? "scroll-visible" : "scroll-hidden"}>
-        <div className="text-[14px] tracking-[4px] text-faint uppercase mb-3">// frequently asked</div>
-        <div className="font-display text-[clamp(44px,5vw,64px)] text-foreground tracking-[2px] mb-12">
+        <div className="text-[14px] tracking-[4px] text-faint uppercase mb-3" data-scramble>// frequently asked</div>
+        <SplitWords className="font-display text-[clamp(44px,5vw,64px)] text-foreground tracking-[2px] mb-12">
           Common <span className="text-primary">Questions</span>
-        </div>
+        </SplitWords>
 
-        <div className="max-w-3xl">
+        <div className="max-w-3xl" data-reveal="stagger">
           {aiLabsFaqs.map((faq, i) => (
             <div key={i} className="border-b border-border">
               <button

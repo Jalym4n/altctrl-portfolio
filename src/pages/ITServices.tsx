@@ -3,6 +3,9 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
+import VelocityMarquee from "@/components/VelocityMarquee";
+import SplitWords from "@/components/SplitWords";
 import StickyCallButton from "@/components/StickyCallButton";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { applySEO, faqJsonLd, localBusinessJsonLd } from "@/lib/seo";
@@ -55,7 +58,6 @@ const faqs = [
 ];
 
 const ITServices = () => {
-  const hero = useScrollReveal();
   const aud = useScrollReveal();
   const cat = useScrollReveal();
   const proc = useScrollReveal();
@@ -76,68 +78,37 @@ const ITServices = () => {
     <div className="bg-background min-h-screen text-foreground">
       <Navbar />
 
-      {/* Hero */}
-      <section className="relative bg-surface bg-noise px-6 md:px-20 pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
-        <div className="absolute inset-0 z-0 bg-circuit opacity-50" />
-        <div
-          className="absolute inset-0 z-0 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse at 25% 20%, hsla(180,70%,50%,0.10) 0%, transparent 55%)" }}
-        />
-        <div
-          className="absolute inset-0 z-[1] pointer-events-none"
-          style={{ background: "radial-gradient(ellipse at center, transparent 35%, hsl(220 22% 7%) 100%)" }}
-        />
-
-        <div ref={hero.ref} className={`relative z-[2] max-w-5xl mx-auto ${hero.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          
-          <div className="inline-flex items-center gap-2 text-[11px] tracking-[3px] text-primary uppercase mb-6 border border-primary/40 bg-primary/5 px-3 py-1.5 rounded">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse-dot" />
-            IT Solutions · Live division
-          </div>
-          <h1 className="font-display text-[clamp(40px,6.4vw,80px)] leading-[1.04] tracking-[-0.02em] mb-6">
-            IT repair done <span className="text-primary">properly.</span>
-          </h1>
-          <p className="text-base md:text-lg text-dim leading-relaxed max-w-2xl mb-10">
-            ALTCTRL Solutions is a specialised IT practice serving households, small businesses, and enterprise clients.
-            Free diagnosis, no-fix-no-fee, and a written 15% price-beat against any comparable quote.
-          </p>
-
-          <div className="flex flex-wrap gap-3 mb-12">
-            <a
-              href="#it-contact"
-              className="font-mono text-[13px] tracking-[3px] uppercase bg-primary text-primary-foreground px-7 py-4 rounded-md hover:bg-primary/85 transition-colors"
-            >
-              Request free diagnosis →
-            </a>
-            <Link
-              to="/bitlocker-recovery"
-              className="font-mono text-[13px] tracking-[3px] uppercase border border-border text-foreground px-7 py-4 rounded-md hover:border-primary transition-colors"
-            >
-              BitLocker recovery →
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl">
+      <PageHero
+        badge="IT Solutions · Live division"
+        form="gear"
+        title={<>IT repair done <span className="text-primary">properly.</span></>}
+        lead="ALTCTRL Solutions is a specialised IT practice serving households, small businesses, and enterprise clients. Free diagnosis, no-fix-no-fee, and a written 15% price-beat against any comparable quote."
+        actions={<>
+          <a href="#it-contact" className="kinetic-button is-primary" data-magnetic="0.2">Request free diagnosis →</a>
+          <Link to="/bitlocker-recovery" className="kinetic-button">BitLocker recovery →</Link>
+        </>}
+      >
+          <div className="hero-trust" data-reveal="stagger">
             {trustItems.map((t) => (
-              <div key={t.k} className="bg-surface2 border border-border rounded-md p-4">
-                <div className="tracking-[3px] text-faint uppercase mb-1 text-xs font-thin">{t.k}</div>
-                <div className="font-display text-base text-foreground">{t.v}</div>
+              <div key={t.k} className="hero-trust-item" data-tilt>
+                <span>{t.k}</span>
+                <strong>{t.v}</strong>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+      </PageHero>
+      <VelocityMarquee words={["DIAGNOSE.", "REPAIR.", "RETURN."]} />
 
       {/* Audiences */}
       <section className="px-6 md:px-20 py-20 md:py-24 bg-background">
         <div ref={aud.ref} className={`max-w-6xl mx-auto ${aud.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3">// who we serve</div>
-          <h2 className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-12 max-w-3xl">
+          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3" data-scramble>// who we serve</div>
+          <SplitWords className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-12 max-w-3xl">
             From a single laptop to a <span className="text-primary">fleet</span>.
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          </SplitWords>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5" data-reveal="stagger">
             {audiences.map((c) => (
-              <div key={c.t} className="bg-surface2 border border-border rounded-md p-6 hover:border-primary/60 transition-colors">
+              <div key={c.t} className="bg-surface2 border border-border rounded-md p-6 hover:border-primary/60 transition-colors" data-tilt>
                 <div className="font-display text-xl text-foreground mb-3">{c.t}</div>
                 <p className="text-sm text-dim leading-relaxed">{c.d}</p>
               </div>
@@ -147,12 +118,12 @@ const ITServices = () => {
       </section>
 
       {/* Service catalogue — segmented */}
-      <section className="px-6 md:px-20 py-20 md:py-24 bg-surface bg-noise">
+      <section className="unfold px-6 md:px-20 py-20 md:py-24 bg-surface bg-noise" data-scroll="0.85">
         <div ref={cat.ref} className={`max-w-6xl mx-auto ${cat.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3">// service catalogue</div>
-          <h2 className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-12 max-w-3xl">
+          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3" data-scramble>// service catalogue</div>
+          <SplitWords className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-12 max-w-3xl">
             What we <span className="text-primary">fix.</span>
-          </h2>
+          </SplitWords>
 
           {/* For Households */}
           <div className="mb-12">
@@ -160,7 +131,7 @@ const ITServices = () => {
               <span className="text-[11px] tracking-[3px] text-primary uppercase border border-primary/40 bg-primary/5 px-2.5 py-1 rounded">For Households</span>
               <span className="text-xs text-faint tracking-[1px]">Personal devices · Same-day capacity · From CA$25</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border rounded-md overflow-hidden">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border rounded-md overflow-hidden" data-reveal="stagger">
               {householdServices.map((s) => {
                 const inner = (
                   <>
@@ -187,7 +158,7 @@ const ITServices = () => {
               <span className="text-[11px] tracking-[3px] text-primary uppercase border border-primary/40 bg-primary/5 px-2.5 py-1 rounded">For Businesses</span>
               <span className="text-xs text-faint tracking-[1px]">Managed · NDA-ready · GTA on-site</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border rounded-md overflow-hidden">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border rounded-md overflow-hidden" data-reveal="stagger">
               {businessServices.map((s) => (
                 <Link key={s.t} to={s.href!} className="bg-surface2 p-7 relative transition-colors hover:bg-surface block">
                   <div className="font-display text-[20px] tracking-[-0.01em] text-foreground mb-2">{s.t}</div>
@@ -208,13 +179,13 @@ const ITServices = () => {
       {/* Process */}
       <section className="px-6 md:px-20 py-20 md:py-24 bg-background">
         <div ref={proc.ref} className={`max-w-6xl mx-auto ${proc.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3">// process</div>
-          <h2 className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-12 max-w-3xl">
+          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3" data-scramble>// process</div>
+          <SplitWords className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-12 max-w-3xl">
             From <span className="text-primary">broken</span> to <span className="text-primary">back on your desk</span>.
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          </SplitWords>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5" data-reveal="stagger">
             {steps.map((s) => (
-              <div key={s.n} className="bg-surface2 border border-border rounded-md p-7">
+              <div key={s.n} className="bg-surface2 border border-border rounded-md p-7" data-tilt>
                 <div className="text-[11px] tracking-[3px] text-primary uppercase mb-3">Step {s.n}</div>
                 <div className="font-display text-2xl text-foreground mb-3">{s.t}</div>
                 <p className="text-sm text-dim leading-relaxed">{s.d}</p>
@@ -225,13 +196,13 @@ const ITServices = () => {
       </section>
 
       {/* FAQ */}
-      <section className="px-6 md:px-20 py-20 md:py-24 bg-surface bg-noise">
+      <section className="unfold px-6 md:px-20 py-20 md:py-24 bg-surface bg-noise" data-scroll="0.85">
         <div ref={faq.ref} className={`max-w-4xl mx-auto ${faq.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3">// frequently asked</div>
-          <h2 className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-10">
+          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3" data-scramble>// frequently asked</div>
+          <SplitWords className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-10">
             IT services, <span className="text-primary">answered.</span>
-          </h2>
-          <div className="flex flex-col gap-3">
+          </SplitWords>
+          <div className="flex flex-col gap-3" data-reveal="stagger">
             {faqs.map((f) => (
               <details key={f.q} className="group bg-surface2 border border-border rounded-md p-5 open:border-primary/60 transition-colors">
                 <summary className="cursor-pointer text-foreground text-sm md:text-base font-medium list-none flex items-center justify-between gap-4">
@@ -246,20 +217,20 @@ const ITServices = () => {
       </section>
 
       {/* CTA — link to dedicated contact page */}
-      <section id="it-contact" className="px-6 md:px-20 py-20 md:py-24 bg-surface bg-noise bg-circuit relative">
+      <section id="it-contact" className="unfold px-6 md:px-20 py-20 md:py-24 bg-surface bg-noise bg-circuit relative" data-scroll="0.85">
         <div className="absolute inset-0 glow-bottom pointer-events-none" />
         <div ref={cta.ref} className={`relative max-w-3xl mx-auto text-center ${cta.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3">// next step</div>
-          <h2 className="font-display text-[clamp(32px,4.4vw,52px)] tracking-[-0.02em] mb-4 leading-[1.05]">
+          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3" data-scramble>// next step</div>
+          <SplitWords className="font-display text-[clamp(32px,4.4vw,52px)] tracking-[-0.02em] mb-4 leading-[1.05]">
             Ready to get your device <span className="text-primary">sorted?</span>
-          </h2>
+          </SplitWords>
           <p className="text-base text-dim leading-relaxed max-w-xl mx-auto mb-8">
             Request a free diagnosis or reach out directly by phone or email — we respond within one business day.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               to="/get-help"
-              className="font-mono text-[13px] tracking-[3px] uppercase bg-primary text-primary-foreground px-7 py-4 rounded-md hover:bg-primary/85 transition-colors"
+              className="font-mono text-[13px] tracking-[3px] uppercase bg-primary text-primary-foreground px-7 py-4 rounded-md hover:bg-primary/85 transition-colors" data-magnetic="0.2"
             >
               Contact us →
             </Link>

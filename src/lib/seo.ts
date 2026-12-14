@@ -7,6 +7,8 @@ type SEOOptions = {
   description: string;
   canonical: string; // absolute URL
   ogType?: string;
+  /** Absolute social preview image; routes without one fall back to the site default. */
+  image?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 };
 
@@ -53,7 +55,10 @@ const upsertRouteJsonLd = (data?: Record<string, unknown> | Record<string, unkno
   document.head.appendChild(script);
 };
 
-export const applySEO = ({ title, description, canonical, ogType = "website", jsonLd }: SEOOptions) => {
+/** Site-wide social preview image (matches the og:image in index.html). */
+const DEFAULT_OG_IMAGE = "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/596b2b4a-8470-4f2e-a76e-3feb0c3cd152";
+
+export const applySEO = ({ title, description, canonical, ogType = "website", image = DEFAULT_OG_IMAGE, jsonLd }: SEOOptions) => {
   document.title = title;
   upsertMetaByName("description", description);
   upsertCanonical(canonical);
@@ -63,6 +68,8 @@ export const applySEO = ({ title, description, canonical, ogType = "website", js
   upsertMetaByProperty("og:type", ogType);
   upsertMetaByName("twitter:title", title);
   upsertMetaByName("twitter:description", description);
+  upsertMetaByProperty("og:image", image);
+  upsertMetaByName("twitter:image", image);
   upsertRouteJsonLd(jsonLd);
 };
 

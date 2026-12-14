@@ -10,6 +10,8 @@ import FAQ, { aiLabsFaqs } from "@/components/FAQ";
 import Contact from "@/components/Contact";
 import CTABand from "@/components/CTABand";
 import LabsProducts from "@/components/LabsProducts";
+import BlackBoxFeature from "@/components/BlackBoxFeature";
+import VelocityMarquee from "@/components/VelocityMarquee";
 import { applySEO, faqJsonLd } from "@/lib/seo";
 
 const AILabs = () => {
@@ -29,7 +31,8 @@ const AILabs = () => {
       <div className="pt-14">
         <Hero />
         <TrustBar />
-        <LabsProducts />
+        <VelocityMarquee words={["PROTECT.", "DETECT.", "AUDIT."]} />
+        <div className="paper-stage" data-scroll="0.85"><LabsProducts /><BlackBoxFeature /></div>
         <ServiceOptions />
         <TechStack />
         <About />

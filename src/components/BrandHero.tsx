@@ -1,20 +1,23 @@
 import { ArrowDown, ArrowUpRight, Asterisk } from "lucide-react";
 import { Link } from "react-router-dom";
 import ImmersiveArtwork from "@/components/ImmersiveArtwork";
+import HeroWordmark from "@/components/HeroWordmark";
+import { trackHeroPointer } from "@/lib/pointer";
 import { Button } from "@/components/ui/button";
 
 export default function BrandHero() {
   return (
-    <section className="kinetic-hero">
+    <section className="kinetic-hero" data-scroll data-hero onPointerMove={trackHeroPointer}>
+      <div className="hero-glow" aria-hidden="true" />
       <div className="hero-topline"><span>Independent technology practice</span><span>Mississauga, Ontario / Canada</span></div>
-      <h1 className="hero-wordmark">ALTCTRL<span className="text-primary">↗</span></h1>
+      <HeroWordmark text="ALTCTRL" />
       <ImmersiveArtwork />
       <div className="hero-statement">
         <div className="hero-eyebrow"><Asterisk size={17} /> Systems today. Possibilities tomorrow.</div>
         <h2>Engineering trust.<br />Building <span className="text-primary">what’s next.</span></h2>
         <p>Personal IT. Business infrastructure.<br />A new frontier in clinical AI.<br />Three disciplines. One uncompromising approach.</p>
         <div className="flex flex-wrap items-center gap-4 mt-7">
-          <Button asChild className="kinetic-cta"><Link to="/ai-labs">Explore AI Labs <ArrowUpRight /></Link></Button>
+          <Button asChild className="kinetic-cta" data-magnetic="0.25"><Link to="/ai-labs">Explore AI Labs <ArrowUpRight /></Link></Button>
           <Button asChild variant="link" className="text-foreground"><Link to="/get-help">Get IT support <ArrowUpRight /></Link></Button>
         </div>
       </div>

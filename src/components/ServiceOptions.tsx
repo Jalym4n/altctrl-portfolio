@@ -1,3 +1,4 @@
+import SplitWords from "@/components/SplitWords";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const options = [
@@ -37,12 +38,12 @@ const ServiceOptions = () => {
     <section id="services" className="px-6 md:px-20 py-20 md:py-24 relative bg-noise bg-circuit">
       <div className="absolute inset-0 glow-green pointer-events-none" />
       <div ref={ref} className={isVisible ? "scroll-visible" : "scroll-hidden"}>
-        <div className="text-[14px] tracking-[4px] text-faint uppercase mb-3">// capabilities</div>
-        <div className="font-display text-[clamp(44px,5vw,64px)] text-foreground tracking-[2px] mb-12">
+        <div className="text-[14px] tracking-[4px] text-faint uppercase mb-3" data-scramble>// capabilities</div>
+        <SplitWords className="font-display text-[clamp(44px,5vw,64px)] text-foreground tracking-[2px] mb-12">
           What We <span className="text-primary">Build</span>
-        </div>
+        </SplitWords>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-px bg-border border border-border">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-px bg-border border border-border" data-reveal="stagger">
           {options.map((o) => (
             <div key={o.title} className={`bg-surface p-8 md:p-10 relative overflow-hidden group transition-colors hover:bg-surface-2 ${o.highlight ? "border-l-2 border-l-primary" : ""}`}>
               {o.highlight && (

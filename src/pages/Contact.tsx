@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
+import SplitWords from "@/components/SplitWords";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { applySEO, localBusinessJsonLd } from "@/lib/seo";
 
@@ -30,7 +32,6 @@ const responseTiers = [
 ];
 
 const ContactPage = () => {
-  const top = useScrollReveal();
   const area = useScrollReveal();
   const sla = useScrollReveal();
 
@@ -48,19 +49,14 @@ const ContactPage = () => {
     <div className="bg-background min-h-screen text-foreground">
       <Navbar />
 
-      {/* Hero — direct contact details */}
-      <section className="relative bg-surface bg-noise bg-circuit px-6 md:px-20 pt-28 pb-16 lg:pt-32 lg:pb-20 overflow-hidden">
-        <div className="absolute inset-0 glow-bottom pointer-events-none" />
-        <div ref={top.ref} className={`relative z-[2] max-w-5xl mx-auto ${top.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3 text-center">// contact</div>
-          <h1 className="font-display text-[clamp(36px,5.4vw,64px)] tracking-[-0.02em] mb-4 text-center leading-[1.05]">
-            Reach the <span className="text-primary">engineer</span>.
-          </h1>
-          <p className="text-base md:text-lg text-dim leading-relaxed text-center max-w-2xl mx-auto mb-10">
-            Direct line to the technician who will handle your job — no call centre, no ticket queue.
-          </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto mb-8">
+      <PageHero
+        centered
+        badge="Contact · Direct line"
+        form="globe"
+        title={<>Reach the <span className="text-primary">engineer</span>.</>}
+        lead="Direct line to the technician who will handle your job — no call centre, no ticket queue."
+      >
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto mb-8" data-reveal="stagger">
             <a
               href="tel:+16476437979"
               className="group flex items-center gap-4 bg-surface2 border-2 border-primary/40 hover:border-primary rounded-md p-6 transition-colors shadow-[0_0_50px_-15px_hsl(var(--primary)/0.35)]"
@@ -88,37 +84,36 @@ const ContactPage = () => {
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               to="/get-help"
-              className="font-mono text-[13px] tracking-[3px] uppercase bg-primary text-primary-foreground px-7 py-4 rounded-md hover:bg-primary/85 transition-colors"
+              className="font-mono text-[13px] tracking-[3px] uppercase bg-primary text-primary-foreground px-7 py-4 rounded-md hover:bg-primary/85 transition-colors" data-magnetic="0.2"
             >
               Send a request form →
             </Link>
           </div>
-        </div>
-      </section>
+      </PageHero>
 
       {/* Service area */}
       <section className="px-6 md:px-20 py-20 md:py-24 bg-background">
         <div ref={area.ref} className={`max-w-5xl mx-auto ${area.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3">// service area</div>
-          <h2 className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-6 max-w-3xl leading-[1.1]">
+          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3" data-scramble>// service area</div>
+          <SplitWords className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-6 max-w-3xl leading-[1.1]">
             Greater Toronto & <span className="text-primary">Hamilton Area</span>.
-          </h2>
+          </SplitWords>
           <p className="text-base text-dim leading-relaxed max-w-3xl mb-10">
             On-site, in-home and drop-off service across the GTHA. Remote rescue is available globally — wherever an internet connection reaches.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-surface2 border border-border rounded-md p-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4" data-reveal="stagger">
+            <div className="bg-surface2 border border-border rounded-md p-6" data-tilt>
               <div className="text-[11px] tracking-[3px] text-primary uppercase mb-3">In-person · Primary</div>
               <div className="font-display text-lg text-foreground mb-3">Toronto core</div>
               <p className="text-sm text-dim leading-relaxed">Downtown, midtown, East York, North York, Scarborough, Etobicoke. Same-day capacity available.</p>
             </div>
-            <div className="bg-surface2 border border-border rounded-md p-6">
+            <div className="bg-surface2 border border-border rounded-md p-6" data-tilt>
               <div className="text-[11px] tracking-[3px] text-primary uppercase mb-3">In-person · Extended</div>
               <div className="font-display text-lg text-foreground mb-3">GTA & Hamilton</div>
               <p className="text-sm text-dim leading-relaxed">Mississauga, Brampton, Vaughan, Markham, Richmond Hill, Oakville, Burlington, Hamilton. Travel scheduled per appointment.</p>
             </div>
-            <div className="bg-surface2 border border-border rounded-md p-6">
+            <div className="bg-surface2 border border-border rounded-md p-6" data-tilt>
               <div className="text-[11px] tracking-[3px] text-faint uppercase mb-3">Remote · Anywhere</div>
               <div className="font-display text-lg text-foreground mb-3">Global remote rescue</div>
               <p className="text-sm text-dim leading-relaxed">Software issues, configuration, and guided onboarding handled remotely worldwide. No travel charges.</p>
@@ -128,17 +123,17 @@ const ContactPage = () => {
       </section>
 
       {/* Response times */}
-      <section className="px-6 md:px-20 py-20 md:py-24 bg-surface bg-noise">
+      <section className="unfold px-6 md:px-20 py-20 md:py-24 bg-surface bg-noise" data-scroll="0.85">
         <div ref={sla.ref} className={`max-w-5xl mx-auto ${sla.isVisible ? "scroll-visible" : "scroll-hidden"}`}>
-          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3">// response times</div>
-          <h2 className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-6 max-w-3xl leading-[1.1]">
+          <div className="text-[12px] tracking-[4px] text-faint uppercase mb-3" data-scramble>// response times</div>
+          <SplitWords className="font-display text-[clamp(30px,4vw,46px)] tracking-[-0.02em] mb-6 max-w-3xl leading-[1.1]">
             Standard and <span className="text-primary">premium</span> windows.
-          </h2>
+          </SplitWords>
           <p className="text-base text-dim leading-relaxed max-w-3xl mb-10">
             Every job is triaged within one business day at no extra cost. Faster response is available for time-sensitive and after-hours work.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4" data-reveal="stagger">
             {responseTiers.map((t) => (
               <div
                 key={t.tier}

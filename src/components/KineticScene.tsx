@@ -1,28 +1,33 @@
 import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { readPalette, softPointTexture } from "@/lib/scenePalette";
+import { heroExit } from "@/lib/sceneMotion";
 
-interface SceneProps { paused?: boolean; compact?: boolean }
+interface SceneProps { paused?: boolean; active?: boolean; compact?: boolean }
 
 const HEIGHT = 4.6;
 const RADIUS = 0.82;
 const TURNS = 2.1;
 const PAIRS = 32;
+const PARTICLES = 720;
 
 function helixPoint(t: number, phase: number) {
   const angle = t * Math.PI * 2 * TURNS + phase;
   return new THREE.Vector3(Math.cos(angle) * RADIUS, (t - 0.5) * HEIGHT, Math.sin(angle) * RADIUS);
 }
 
+
 function Sculpture({ paused = false, compact = false }: SceneProps) {
   const group = useRef<THREE.Group>(null);
+  const shell = useRef<THREE.Group>(null);
+  const dust = useRef<THREE.Points>(null);
+  const orbits = useRef<THREE.Group>(null);
+  const nodes = useRef<THREE.Mesh[]>([]);
   const elapsed = useRef(0);
+  const scroll = useRef(0);
   const ready = useRef(false);
-  const palette = useMemo(() => {
-    const css = getComputedStyle(document.documentElement);
-    const color = (name: string) => new THREE.Color(`hsl(${css.getPropertyValue(name).trim().split(/\s+/).join(", ")})`);
-    return { metal: color("--sculpture-metal"), lime: color("--primary"), coral: color("--accent"), light: color("--foreground") };
-  }, []);
+  const palette = useMemo(() => readPalette(), []);
   const geometry = useMemo(() => {
     const strands = [0, Math.PI].map(phase => new THREE.CatmullRomCurve3(
       Array.from({ length: 181 }, (_, i) => helixPoint(i / 180, phase)),
@@ -37,6 +42,23 @@ function Sculpture({ paused = false, compact = false }: SceneProps) {
     });
     return { strands, pairs };
   }, []);
+  const particles = useMemo(() => {
+    const positions = new Float32Array(PARTICLES * 3);
+    const colors = new Float32Array(PARTICLES * 3);
+    for (let i = 0; i < PARTICLES; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const radius = 1.15 + Math.pow(Math.random(), 0.7) * 2.6;
+      positions.set([Math.cos(angle) * radius, (Math.random() - 0.5) * 6.2, Math.sin(angle) * radius], i * 3);
+      const tone = Math.random();
+      const color = tone > 0.86 ? palette.coral : tone > 0.45 ? palette.lime : palette.metal;
+      colors.set([color.r, color.g, color.b], i * 3);
+    }
+    const buffer = new THREE.BufferGeometry();
+    buffer.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    buffer.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    return buffer;
+  }, [palette]);
+  const sprite = useMemo(softPointTexture, []);
   const surface = useMemo(() => {
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = 128;
@@ -56,7 +78,7 @@ function Sculpture({ paused = false, compact = false }: SceneProps) {
     texture.repeat.set(1, 18);
     return texture;
   }, [palette]);
-  useEffect(() => () => surface.dispose(), [surface]);
+  useEffect(() => () => { surface.dispose(); sprite.dispose(); particles.dispose(); }, [surface, sprite, particles]);
 
   useFrame((state, delta) => {
     if (!ready.current) {
@@ -67,10 +89,29 @@ function Sculpture({ paused = false, compact = false }: SceneProps) {
     const dt = Math.min(delta, 0.05);
     elapsed.current += dt;
     const t = elapsed.current;
+    scroll.current = THREE.MathUtils.damp(scroll.current, heroExit(state.gl.domElement), 6, dt);
+    const s = scroll.current;
+
     group.current.rotation.x = THREE.MathUtils.damp(group.current.rotation.x, 0.08 + state.pointer.y * 0.12, 3, dt);
-    group.current.rotation.y = t * 0.22 + state.pointer.x * 0.24;
-    group.current.rotation.z = -0.25 + Math.sin(t * 0.25) * 0.035 + Math.min(window.scrollY / 6000, 0.12);
+    group.current.rotation.y = t * 0.22 + state.pointer.x * 0.24 + s * Math.PI * 1.4;
+    group.current.rotation.z = -0.25 + Math.sin(t * 0.25) * 0.035 + s * 0.35;
     group.current.position.y = Math.sin(t * 0.5) * 0.08;
+    shell.current?.scale.setScalar(1 + s * 0.28);
+
+    if (dust.current) {
+      dust.current.rotation.y = -t * 0.05 + state.pointer.x * 0.12;
+      dust.current.scale.setScalar(1 + s * 1.1);
+      (dust.current.material as THREE.PointsMaterial).opacity = 0.75 * (1 - s * 0.7);
+    }
+    if (orbits.current) {
+      orbits.current.rotation.y = t * 0.12;
+      orbits.current.rotation.x = 0.35 + state.pointer.y * 0.1 - s * 0.6;
+    }
+    nodes.current.forEach((node, i) => {
+      const angle = t * (0.55 + i * 0.18) + i * 2.1;
+      const radius = i % 2 ? 2.35 : 1.75;
+      node.position.set(Math.cos(angle) * radius, 0, Math.sin(angle) * radius);
+    });
   });
 
   return (
@@ -80,39 +121,58 @@ function Sculpture({ paused = false, compact = false }: SceneProps) {
       <directionalLight position={[-4, -2, 3]} intensity={2} color={palette.lime} />
       <pointLight position={[2, -3, 1]} intensity={15} color={palette.coral} />
       <group position={compact ? [0.45, 0, 0] : [1.1, 0, 0]}>
-        <group ref={group} rotation={[0.08, 0, -0.25]} scale={compact ? 0.95 : 1.05}>
-          {geometry.strands.map((curve, i) => (
-            <mesh key={i}>
-              <tubeGeometry args={[curve, 240, 0.105, 12, false]} />
-              <meshPhysicalMaterial map={surface} color={i === 0 ? palette.metal : palette.lime} metalness={0.45} roughness={0.24} clearcoat={1} />
-            </mesh>
-          ))}
-          {geometry.pairs.map(({ midpoint, rotation }, i) => (
-            <group key={i} position={midpoint} quaternion={rotation}>
-              <mesh position={[0, -RADIUS / 2, 0]}>
-                <cylinderGeometry args={[0.04, 0.04, RADIUS, 8]} />
-                <meshStandardMaterial color={i % 3 === 0 ? palette.coral : palette.metal} metalness={0.35} roughness={0.3} />
+        <points ref={dust} geometry={particles}>
+          <pointsMaterial map={sprite} size={0.07} sizeAttenuation vertexColors transparent opacity={0.75} depthWrite={false} blending={THREE.AdditiveBlending} />
+        </points>
+        <group ref={shell}>
+          <group ref={orbits} rotation={[0.35, 0, 0.3]}>
+            {[1.75, 2.35].map((radius, i) => (
+              <mesh key={radius} rotation={[Math.PI / 2, 0, 0]}>
+                <torusGeometry args={[radius, 0.006, 6, 160]} />
+                <meshBasicMaterial color={i ? palette.coral : palette.lime} transparent opacity={0.35} />
               </mesh>
-              <mesh position={[0, RADIUS / 2, 0]}>
-                <cylinderGeometry args={[0.04, 0.04, RADIUS, 8]} />
-                <meshStandardMaterial color={i % 3 === 0 ? palette.metal : palette.lime} metalness={0.35} roughness={0.3} />
+            ))}
+            {[0, 1, 2].map(i => (
+              <mesh key={i} ref={el => { if (el) nodes.current[i] = el; }}>
+                <sphereGeometry args={[i === 1 ? 0.07 : 0.05, 16, 16]} />
+                <meshBasicMaterial color={i === 1 ? palette.coral : palette.lime} />
               </mesh>
-            </group>
-          ))}
+            ))}
+          </group>
+          <group ref={group} rotation={[0.08, 0, -0.25]} scale={compact ? 0.95 : 1.05}>
+            {geometry.strands.map((curve, i) => (
+              <mesh key={i}>
+                <tubeGeometry args={[curve, 240, 0.105, 12, false]} />
+                <meshPhysicalMaterial map={surface} color={i === 0 ? palette.metal : palette.lime} metalness={0.45} roughness={0.24} clearcoat={1} />
+              </mesh>
+            ))}
+            {geometry.pairs.map(({ midpoint, rotation }, i) => (
+              <group key={i} position={midpoint} quaternion={rotation}>
+                <mesh position={[0, -RADIUS / 2, 0]}>
+                  <cylinderGeometry args={[0.04, 0.04, RADIUS, 8]} />
+                  <meshStandardMaterial color={i % 3 === 0 ? palette.coral : palette.metal} metalness={0.35} roughness={0.3} />
+                </mesh>
+                <mesh position={[0, RADIUS / 2, 0]}>
+                  <cylinderGeometry args={[0.04, 0.04, RADIUS, 8]} />
+                  <meshStandardMaterial color={i % 3 === 0 ? palette.metal : palette.lime} metalness={0.35} roughness={0.3} />
+                </mesh>
+              </group>
+            ))}
+          </group>
         </group>
       </group>
     </>
   );
 }
 
-export default function KineticScene({ paused = false, compact = false }: SceneProps) {
+export default function KineticScene({ paused = false, active = true, compact = false }: SceneProps) {
   return (
     <Canvas
       camera={{ position: [0, 0, 8.5], fov: 42 }}
       dpr={[1, 1.7]}
-      frameloop={paused ? "demand" : "always"}
+      frameloop={paused || !active ? "demand" : "always"}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-      aria-label="Rotating DNA double helix with intertwined silver and lime strands and molecular base pairs"
+      aria-label="Rotating DNA double helix with intertwined silver and lime strands, orbiting data nodes and a drifting particle field"
     >
       <Sculpture paused={paused} compact={compact} />
     </Canvas>

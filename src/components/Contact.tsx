@@ -1,18 +1,19 @@
+import SplitWords from "@/components/SplitWords";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const Contact = () => {
   const { ref, isVisible } = useScrollReveal();
 
   return (
-    <section id="contact" className="px-6 md:px-20 py-20 md:py-24 bg-surface relative bg-noise bg-circuit">
+    <section id="contact" className="unfold px-6 md:px-20 py-20 md:py-24 bg-surface relative bg-noise bg-circuit" data-scroll="0.85">
       <div className="absolute inset-0 glow-bottom pointer-events-none" />
       <div ref={ref} className={isVisible ? "scroll-visible" : "scroll-hidden"}>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16" data-reveal="stagger">
           <div>
-            <div className="text-[13px] tracking-[4px] text-faint uppercase mb-3">// request access</div>
-            <div className="font-display text-[clamp(44px,5vw,64px)] text-foreground tracking-[2px] mb-8">
+            <div className="text-[13px] tracking-[4px] text-faint uppercase mb-3" data-scramble>// request access</div>
+            <SplitWords className="font-display text-[clamp(44px,5vw,64px)] text-foreground tracking-[2px] mb-8">
               Beta &amp;<br /><span className="text-green">Design Partners</span>
-            </div>
+            </SplitWords>
             <p className="text-sm text-dim leading-relaxed tracking-[0.5px] mb-8">
               Our Beta programme is open to a limited number of clinical and research teams. Share a short description of your workflow and target environment, and a member of the lab will be in touch.
             </p>

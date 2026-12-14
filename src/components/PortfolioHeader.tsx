@@ -35,7 +35,7 @@ const PortfolioHeader = ({
   }));
 
   return (
-    <section id={id} className="portfolio-header">
+    <section id={id} className="portfolio-header" data-scroll="0.9">
       <div ref={ref} className={`relative max-w-7xl mx-auto ${isVisible ? "scroll-visible" : "scroll-hidden"}`}>
         <div className="border-t border-border pt-10">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5">
